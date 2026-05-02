@@ -1,0 +1,63 @@
+{
+  "name": "maysa-editor",
+  "version": "1.0.0",
+  "description": "A modern, extensible rich-text editor for React powered by Lexical and Tailwind CSS 4",
+  "type": "module",
+  "main": "./dist/maysa-editor.umd.js",
+  "module": "./dist/maysa-editor.es.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/maysa-editor.es.js",
+      "require": "./dist/maysa-editor.umd.js"
+    },
+    "./dist/maysa-editor.css": "./dist/maysa-editor.css"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "react",
+    "editor",
+    "rich-text",
+    "lexical",
+    "tailwind",
+    "wysiwyg"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@lexical/code": "^0.41.0",
+    "@lexical/html": "^0.41.0",
+    "@lexical/link": "^0.41.0",
+    "@lexical/list": "^0.41.0",
+    "@lexical/react": "^0.41.0",
+    "@lexical/rich-text": "^0.41.0",
+    "@lexical/table": "^0.41.0",
+    "lexical": "^0.41.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.3.0",
+    "autoprefixer": "^10.4.27",
+    "postcss": "^8.5.8",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "tailwindcss": "^4.2.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.1",
+    "vite-plugin-dts": "^4.5.1"
+  }
+}

@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+/* Lexical Editor Theme Classes */
+.editor-shell {
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-container {
+  position: relative;
+  line-height: 20px;
+  font-weight: 400;
+  text-align: left;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.editor-input {
+  min-height: 150px;
+  resize: none;
+  font-size: 15px;
+  caret-color: #050505;
+  position: relative;
+  tab-size: 1;
+  outline: 0;
+  padding: 15px 10px;
+  caret-color: #444;
+}
+
+.editor-placeholder {
+  color: #999;
+  overflow: hidden;
+  position: absolute;
+  text-overflow: ellipsis;
+  top: 15px;
+  left: 10px;
+  font-size: 15px;
+  user-select: none;
+  display: inline-block;
+  pointer-events: none;
+}
+
+.editor-paragraph {
+  margin: 0 0 8px;
+  position: relative;
+}
+
+.editor-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+/* Typography */
+.editor-text-bold {
+  font-weight: bold;
+}
+
+.editor-text-italic {
+  font-style: italic;
+}
+
+.editor-text-underline {
+  text-decoration: underline;
+}
+
+.editor-heading-h1 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+/* Lists */
+.editor-list-ul {
+  padding: 0;
+  margin: 0 0 0 20px;
+  list-style-type: disc;
+}
+
+.editor-list-ol {
+  padding: 0;
+  margin: 0 0 0 20px;
+  list-style-type: decimal;
+}
+
+.editor-listitem {
+  margin: 8px 32px 8px 32px;
+}
+
+/* Tables */
+.editor-table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+  margin: 10px 0;
+  table-layout: fixed;
+}
+
+.editor-tableCell {
+  border: 1px solid #ddd;
+  padding: 8px;
+  min-width: 75px;
+  vertical-align: top;
+  text-align: start;
+}
+
+.editor-tableCellHeader {
+  background-color: #f9fafb;
+  font-weight: bold;
+}
+
+/* Code */
+.editor-code {
+  background-color: #f3f4f6;
+  font-family: Menlo, Consolas, Monaco, monospace;
+  display: block;
+  padding: 8px 8px 8px 52px;
+  line-height: 1.53;
+  font-size: 13px;
+  margin: 0 0 8px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  tab-size: 2;
+  white-space: pre-wrap;
+  position: relative;
+}
+
+.editor-code:before {
+  content: attr(data-gutter);
+  position: absolute;
+  background-color: #eee;
+  left: 0;
+  top: 0;
+  border-right: 1px solid #ccc;
+  padding: 8px;
+  color: #777;
+  white-space: pre-wrap;
+  text-align: right;
+  min-width: 25px;
+}
+
+/* Toolbar Buttons */
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+/* Table Selection & Resizing */
+.editor-tableSelection {
+  background-color: rgba(30, 64, 175, 0.1);
+  border: 2px solid #3b82f6;
+}
+
+.table-cell-resizer {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 10;
+  background-color: transparent;
+  transition: background-color 0.2s;
+}
+
+.table-cell-resizer:hover,
+.table-cell-resizer.resizing {
+  background-color: #3b82f6;
+}
+
+.table-row-resizer {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  cursor: row-resize;
+  z-index: 10;
+  background-color: transparent;
+  transition: background-color 0.2s;
+}
+
+.table-row-resizer:hover,
+.table-row-resizer.resizing {
+  background-color: #3b82f6;
+}
+
+/* Table Hover Actions */
+.table-cell-action-button-container {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 20;
+}
+
+.table-cell-action-button {
+  background-color: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  transition: all 0.2s;
+  color: #4b5563;
+}
+
+.table-cell-action-button:hover {
+  background-color: #e5e7eb;
+  color: #111827;
+}
+
+/* Context Menu */
+.table-action-menu {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  padding: 4px;
+  min-width: 180px;
+  z-index: 1000;
+}
+
+.table-action-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #374151;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  width: 100%;
+  text-align: left;
+}
+
+.table-action-menu-item:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+.table-action-menu-divider {
+  height: 1px;
+  background-color: #f3f4f6;
+  margin: 4px 0;
+}
+
+.table-action-menu-item.danger {
+  color: #dc2626;
+}
+
+.table-action-menu-item.danger:hover {
+  background-color: #fef2f2;
+}
